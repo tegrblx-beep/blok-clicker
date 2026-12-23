@@ -43,7 +43,7 @@ const EVENTS=[];
 // unlock: a goal.   quest: a mini game that gives the skin
 const SKINS=[
  {id:'normal',name:'Regular blok',desc:'Just a happy little blok.',how:'Yours from the start'},
- {id:'normal',name:'Regular blok',desc:'KABOOOOM',how:'Get the "The Edge" Badge from Doomspire Brickbatles',unlock:{secret:'rb_2124450213'}},
+ {id:'rocketlauncher',name:'Rocket Launcher Blok',desc:'KABOOOOM',how:'Get the "The Edge" Badge from Doomspire Brickbatles',unlock:{secret:'rb_2124450213'}},
 ];
 // x = from left, y = from bottom
 const SECRETS=[
