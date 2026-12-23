@@ -8,7 +8,17 @@ signOut.style.cssText = 'position:fixed;right:8px;top:8px';
 const showSignOut = () => {
   try { signOut.hidden = !localStorage.getItem('blokRoblox'); } catch (e) { signOut.hidden = true; }
 };
-signOut.onclick = () => { localStorage.removeItem('blokRoblox'); showSignOut(); };
+signOut.onclick = () => {
+  localStorage.removeItem('blokRoblox');
+  // lock every Roblox badge skin again
+  for (const key in S.secrets) if (key.startsWith('rb_')) delete S.secrets[key];
+  for (const k of SKINS) {
+    if (!(k.unlock && String(k.unlock.secret || '').startsWith('rb_'))) continue;
+    delete S.owned[k.id];
+    if (S.skin === k.id) S.skin = 'normal';
+  }
+  draw(); save(); showSignOut();
+};
 
 function robloxPopup() {
   const d = document.createElement('dialog');
