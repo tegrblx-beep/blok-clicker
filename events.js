@@ -6,6 +6,11 @@ addEvent({
   money: 'candy',
   winWith: {currency: 5000},
   prize: {all: 1, tokenMul: 0.25},
+  ends: '2027-01-05',      // last day (year-month-day). Remove for no end
+  eventType: 'live',       // 'deleted' hides it but keeps saves
+  image: 'christmas',      // images/christmas.png
+  bg: '#14532d',           // background color
+  text: '#ffffff',         // text color
 });
 addUpgrade('christmas', {id:'cane',   name:'Candy cane',   cost:10,   perClick:1});
 addUpgrade('christmas', {id:'elf',    name:'Elf blok',     cost:30,   perSecond:1, max:25});

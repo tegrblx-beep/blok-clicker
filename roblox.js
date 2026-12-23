@@ -11,6 +11,7 @@ if (SERVER) {
     try {
       const data = await (await fetch(SERVER + '?user=' + encodeURIComponent(id.trim()))).json();
       if (data.error) return alert(data.error);
+      if (data.code) return prompt('To prove this is you, put these words in your Roblox About section, save, then check again:', data.code);
       if (!data.owned.length) return alert('No badges found. Is your inventory set to Everyone?');
       for (const badge of data.owned) S.secrets['rb_' + badge] = true; draw(); save();
       alert('Found ' + data.owned.length + ' badge(s)! Check Skins.');

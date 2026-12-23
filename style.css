@@ -7,10 +7,15 @@ button.on{background:#000;color:#fff;box-shadow:none}
 [hidden]{display:none!important}
 #blok{border:0;box-shadow:none;background:none;padding:0;margin:8px;touch-action:manipulation}
 #blok:active{transform:scale(.93)}
-.big{display:flex;align-items:center;justify-content:center;width:180px;height:180px;object-fit:contain;image-rendering:pixelated}
+.big{display:flex;align-items:center;justify-content:center;min-width:180px;height:180px;max-width:100%;object-fit:contain;image-rendering:pixelated}
 .ph{border:3px dashed #777;box-sizing:border-box;font-size:11px;overflow-wrap:anywhere}
 .icon{width:28px;height:28px;object-fit:contain;vertical-align:middle;image-rendering:pixelated}
-.small{width:64px;height:64px;flex:none}
+.small{width:96px;height:64px;flex:none}
+#blok{max-width:100%}
+button{border-radius:6px;transition:transform .08s}
+button:not(:disabled):hover{transform:translateY(-2px)}
+.toast{position:fixed;top:12px;left:50%;transform:translateX(-50%);background:#000;color:#fff;border:3px solid #fff;padding:10px 16px;z-index:5}
+.golden{position:fixed;font-size:28px;background:#fd3;z-index:4}
 #yard span{display:inline-block;margin:2px 6px}
 #tabs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0}
 #list button{display:block;width:100%;text-align:left;margin:6px 0}

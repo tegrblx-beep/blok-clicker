@@ -7,6 +7,10 @@ addQuest({
   how: 'Finish the Red quest',
   money: 'redbit',
   winWith: {buy: 'redcrown'},
+  image: 'quest_red',  // clicker picture
+  bg: '#5c1010',
+  text: '#ffffff',
+  eventType: 'live',   // 'deleted' hides it
 });
 addUpgrade('red', {id:'redhand',   name:'Red hand',   cost:10,   perClick:1});
 addUpgrade('red', {id:'redhelper', name:'Red helper', cost:40,   perSecond:1, max:25});
