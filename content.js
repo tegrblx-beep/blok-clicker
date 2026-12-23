@@ -42,8 +42,8 @@ const EVENTS=[];
 // type: 'secret' 'hidden' 'exclusive' 'unobtainable' (or none)
 // unlock: a goal.   quest: a mini game that gives the skin
 const SKINS=[
- {id:'normal',name:'Regular blok',desc:'Just a happy little blok.',how:'Yours from the start'},
- {id:'soon',type:'hidden'},
+ {id:'normal',name:'Regular Blok',desc:'Just a happy little blok.',how:'Yours from the start'},
+ {id:'rocketlauncher',name:'Rocket Launcher Blok',desc:'Kabam!',how:'Complete "The Edge" Badge from Doomspire Brickbattles in Roblox'},
 ];
 // x = from left, y = from bottom
 const SECRETS=[
