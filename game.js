@@ -43,6 +43,8 @@ const met=(g,st)=>{const [a,b]=progress(g,st);return a>=b};
 const bar=(g,st)=>{const [a,b]=progress(g,st),v=Math.min(a,b);return `<progress max="${b}" value="${v}"></progress>${fmt(v)} / ${fmt(b)}`};
 function has(k){
  if(k.type==='hidden')return false;
+ // Roblox badge skins are never remembered: no badge right now = locked
+ if(k.unlock&&String(k.unlock.secret||'').startsWith('rb_'))return met(k.unlock);
  const open=k.quest?data('quest_'+k.id).done:!k.unlock?(k.type==='secret'?!!S.secrets[k.id]:!k.type||k.type==='exclusive'):met(k.unlock);
  if(k.type!=='unobtainable'&&open)S.owned[k.id]=true;
  return !!S.owned[k.id];
@@ -136,7 +138,7 @@ function rows(){
   r.push({text:`Sound: ${S.sound?'on':'off'}`,go:()=>{S.sound=!S.sound;beep(660)}});
   r.push({text:`Volume: ${Math.round(S.volume*100)}%`,go:()=>{S.volume=S.volume>=1?.1:Math.min(1,S.volume+.3);beep(660)}});
   r.push({text:`Floating numbers: ${S.pops?'on':'off'}`,go:()=>S.pops=!S.pops});
-  r.push({text:arm==='wipe'?'<b>Press again to delete everything</b>':'Delete save',go:()=>twice('wipe',()=>S=copy())});
+  r.push({text:arm==='wipe'?'<b>Press again to delete everything</b>':'Delete save',go:()=>twice('wipe',()=>{S=copy();localStorage.removeItem('blokRoblox');if(typeof showSignOut==='function')showSignOut();save()})});
  }
  return r;
 }
