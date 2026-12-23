@@ -1,0 +1,6 @@
+# ...
+[[secrets_store_secrets]]
+binding = "ROBLOX_KEY"
+store_id = "9c60cab63f914220b7a62bad19dc5870"
+secret_name = "ROBLOX_KEY"
+# ...
