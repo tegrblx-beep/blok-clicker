@@ -242,7 +242,7 @@ setInterval(save,3000);
 // golden blok: appears now and then, worth a minute of income (images/golden.png)
 function golden(){
  setTimeout(golden,60000+Math.random()*60000);
- if(view!=='Upgrades'||!S.started)return;
+ if(!IMG.golden||view!=='Upgrades'||!S.started)return; // off until images/golden.png exists
  const b=document.createElement('button');b.className='golden';b.innerHTML=pic('golden','icon')||'★';
  b.style.left=10+Math.random()*75+'vw';b.style.top=15+Math.random()*60+'vh';
  b.onclick=()=>{const t=stats(),n=Math.max(t.perSec*60,t.perClick*25);earn(n);toast('Golden blok! +'+fmt(n));b.remove()};
